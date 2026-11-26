@@ -32,6 +32,13 @@ def main() -> int:
     assert SENTENCE.count(".") == 1 and SENTENCE.endswith(".")
     assert 1 <= len(SENTENCE) <= MAX_CHARS
     assert SENTENCE == SENTENCE.strip()
+    # One sentence means one thought, not two spliced with punctuation:
+    # no line breaks, no double spaces, no other sentence-ending marks.
+    assert "\n" not in SENTENCE and "\r" not in SENTENCE
+    assert "  " not in SENTENCE
+    assert "!" not in SENTENCE and "?" not in SENTENCE
+    # The advice must be attributed to someone who actually gave it.
+    assert "told me" in SENTENCE
 
     out_path = os.path.join(out_dir, "entry.txt")
     with open(out_path, "w", encoding="utf-8", newline="") as f:
